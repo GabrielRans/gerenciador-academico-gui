@@ -25,24 +25,24 @@ int main(void) {
     InitWindow(900, 600, "Gerenciador Academico - ADS");
     SetTargetFPS(60);
 
-    Font fonteInter = loadFont("assets/fonts/Inter-Regular.ttf", 32, 0, 250);
-    setTextureFilter(fonteInter.texture, TEXTURE_FILTER_BILINEAR);
+    Font fonteInter = LoadFontEx("assets/fonts/Inter.ttf", 32, 0, 250);
+    SetTextureFilter(fonteInter.texture, TEXTURE_FILTER_BILINEAR);
 
     while (!WindowShouldClose()) {
         BeginDrawing();
             ClearBackground(RAYWHITE);
             
-            DrawTextEX(fonteInter,
+            DrawTextEx(fonteInter,
                 TextFormat("Boletim Carregado (%d disciplinas em %s):", total, ARQUIVO_DADOS),
                 (Vector2){50, 40}, 26, 1.0f, DARKBLUE);
             
             for (int i = 0; i < total; i++) {
                 int posY = 90 + (i *65);
-                DrawTextEX(fonteInter,
+                DrawTextEx(fonteInter,
                     TextFormat("%s - %s", boletim[i].codigo, boletim[i].nome),
                     (Vector2){50, posY}, 21, 1.0f, BLACK);
                 
-                DrawTextEX(fonteInter,
+                DrawTextEx(fonteInter,
                     TextFormat("N1: %.1f | N2: %.1f | Media: %.2f | Freq: %d%% | %s",
                         boletim[i].nota1, boletim[i].nota2, boletim[i].media,
                         boletim[i].frequencia, boletim[i].status),
@@ -51,6 +51,7 @@ int main(void) {
         EndDrawing();
     }
 
+    UnloadFont(fonteInter);
     CloseWindow();
     return 0;
 }
