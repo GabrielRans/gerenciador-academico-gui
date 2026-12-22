@@ -2,10 +2,25 @@
 #include "boletim.h"
 
 int main(void) {
+    Disciplina boletim[MAX_DISCIPLINAS];
+    int total = 0;
 
-    Disciplina d1 = {"D1164T01", "Algoritmos e Programação", 8.5f, 7.5f, 0.0f, 90, ""};
+    carregarBoletim(boletim, &total);
 
-    calcularSituacao(&d1);
+    if (total == 0) {
+        Disciplina d1 = {"D1164T01", "Algoritmos e Programação", 8.5f, 7.0f, 0.0f, 90, ""};
+        Disciplina d2 = {"D1343T01", "Programacao Basica Aplicada", 9.0f, 8.5f, 0.0f, 95, ""};
+    
+        calcularSituacao(&d1);
+        calcularSituacao(&d2);
+
+        boletim[0] = d1;
+        boletim[1] = d2;
+        total = 2;
+
+        salvarBoletim(boletim, total);
+    }
+
 
     InitWindow(900, 600, "Gerenciador Academico - ADS");
     SetTargetFPS(60);
@@ -14,11 +29,15 @@ int main(void) {
         BeginDrawing();
             ClearBackground(RAYWHITE);
             
-            DrawText("Teste de Dominio (Bloco 2):", 50, 5, 24, DARKBLUE);
+            DrawText(TextFormat("Boletim Carregado (%d disciplinas em %s):", total, ARQUIVO_DADOS), 50, 40, 22, DARKBLUE);
             
-            DrawText(TextFormat("Disciplina: %s - %s", d1.codigo, d1.nome), 50, 100, 20, DARKGRAY);
-            DrawText(TextFormat("Nota: N1 =  %.1f | N2 = %.1f | Freq = %d%%", d1.nota1, d1.nota2, d1.frequencia), 50, 135, 20, DARKGRAY);
-            DrawText(TextFormat("Media final: %.2f | Situacao: %s", d1.media, d1.status), 50, 170, 22, DARKGREEN);
+            for (int i = 0; i < total; i++) {
+                int posY = 90 + (i *65);
+                DrawText(TextFormat("%s - %s", boletim[i].codigo, boletim[i].nome), 50, posY, 19, BLACK);
+                DrawText(TextFormat("N1: %.1f | N2: %.1f | Media: %.2f | Freq: %d%% | %s",
+                    boletim[i].nota1, boletim[i].nota2, boletim[i].media,
+                    boletim[i].frequencia, boletim[i].status), 50, posY + 25, 17, DARKGREEN);
+            }
         EndDrawing();
     }
 

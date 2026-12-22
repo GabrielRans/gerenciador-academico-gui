@@ -1,4 +1,6 @@
 #include <string.h>
+#include <stdio.h>
+
 #include "boletim.h"
 
 void calcularSituacao(Disciplina *d) {
@@ -13,4 +15,37 @@ void calcularSituacao(Disciplina *d) {
     } else {
         strcpy(d->status, "Reprovado (Nota)");
     }
+}
+
+void salvarBoletim(const Disciplina lista[], int total) {
+    FILE *arquivo = fopen(ARQUIVO_DADOS, "wb");
+    if (arquivo == NULL) {
+        return;
+    }
+
+    fwrite(&total, sizeof(int), 1, arquivo);
+    if (total > 0) {
+        fwrite(lista, sizeof(Disciplina), total, arquivo);
+    }
+
+    fclose(arquivo);
+}
+
+void carregarBoletim(Disciplina lista[], int *total) {
+    FILE *arquivo = fopen(ARQUIVO_DADOS, "rb");
+    if (arquivo == NULL) {
+        *total = 0;
+        return;
+    }
+
+    if (fread(total, sizeof(int), 1, arquivo) == 1 && *total > 0) {
+        if (*total > MAX_DISCIPLINAS) {
+            *total = MAX_DISCIPLINAS;
+        }
+        fread(lista, sizeof(Disciplina), *total, arquivo);
+    } else {
+        *total = 0;
+    }
+
+    fclose(arquivo);
 }

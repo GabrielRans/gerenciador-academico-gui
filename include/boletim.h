@@ -1,7 +1,7 @@
 #ifndef BOLETIM_H
-#define BOLETIM_H
 
 #define MAX_DISCIPLINAS 20
+#define ARQUIVO_DADOS "boletim.bin"
 
 typedef struct {
     char codigo[20];
@@ -14,5 +14,7 @@ typedef struct {
 } Disciplina;
 
 void calcularSituacao(Disciplina *d);
+void salvarBoletim(const Disciplina lista[], int total);
+void carregarBoletim(Disciplina lista[], int *total);
 
 #endif
