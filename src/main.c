@@ -25,18 +25,28 @@ int main(void) {
     InitWindow(900, 600, "Gerenciador Academico - ADS");
     SetTargetFPS(60);
 
+    Font fonteInter = loadFont("assets/fonts/Inter-Regular.ttf", 32, 0, 250);
+    setTextureFilter(fonteInter.texture, TEXTURE_FILTER_BILINEAR);
+
     while (!WindowShouldClose()) {
         BeginDrawing();
             ClearBackground(RAYWHITE);
             
-            DrawText(TextFormat("Boletim Carregado (%d disciplinas em %s):", total, ARQUIVO_DADOS), 50, 40, 22, DARKBLUE);
+            DrawTextEX(fonteInter,
+                TextFormat("Boletim Carregado (%d disciplinas em %s):", total, ARQUIVO_DADOS),
+                (Vector2){50, 40}, 26, 1.0f, DARKBLUE);
             
             for (int i = 0; i < total; i++) {
                 int posY = 90 + (i *65);
-                DrawText(TextFormat("%s - %s", boletim[i].codigo, boletim[i].nome), 50, posY, 19, BLACK);
-                DrawText(TextFormat("N1: %.1f | N2: %.1f | Media: %.2f | Freq: %d%% | %s",
-                    boletim[i].nota1, boletim[i].nota2, boletim[i].media,
-                    boletim[i].frequencia, boletim[i].status), 50, posY + 25, 17, DARKGREEN);
+                DrawTextEX(fonteInter,
+                    TextFormat("%s - %s", boletim[i].codigo, boletim[i].nome),
+                    (Vector2){50, posY}, 21, 1.0f, BLACK);
+                
+                DrawTextEX(fonteInter,
+                    TextFormat("N1: %.1f | N2: %.1f | Media: %.2f | Freq: %d%% | %s",
+                        boletim[i].nota1, boletim[i].nota2, boletim[i].media,
+                        boletim[i].frequencia, boletim[i].status),
+                        (Vector2){50, posY + 25}, 18, 1.0f, DARKGREEN);
             }
         EndDrawing();
     }
