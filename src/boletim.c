@@ -49,3 +49,29 @@ void carregarBoletim(Disciplina lista[], int *total) {
 
     fclose(arquivo);
 }
+
+void ordenarPorMedia(Disciplina lista[], int total) {
+    // Bubble Sort em ordem decrescente (maior média primeiro)
+    for (int i = 0; i < total - 1; i++) {
+        for (int j = 0; j < total - i - 1; j++) {
+            if (lista[j].media < lista[j + 1].media) {
+                Disciplina temp = lista[j];
+                lista[j] = lista[j + 1];
+                lista[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void removerDisciplina(Disciplina lista[], int *total, int indice) {
+    if (indice < 0 || indice >= *total) {
+        return; // Proteção contra índice inválido
+    }
+
+    // Desloca os elementos à direita uma posição para a esquerda
+    for (int i = indice; i < *total - 1; i++) {
+        lista[i] = lista[i + 1];
+    }
+
+    (*total)--; // Reduz o contador original via ponteiro
+}
